@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusDiv = document.getElementById('status');
   const mediabox = document.getElementById('media-box')
   const result_content = document.getElementById('result-content')
-  const api = 'http://localhost:5000'
+  const api = 'http://localhost:8080'
   let mediaStream = null;
   let selectedImageBlob = null;
 
