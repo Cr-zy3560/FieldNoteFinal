@@ -8,17 +8,13 @@ const cheerio = require('cheerio');
 const path = require('path')
 const fs = require('fs');
 
-const { fileURLToPath } = require('url');
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
-// Tell Express to serve your plain html, css, and js files from the frontend folder
 app.use(express.static(path.join(__dirname, 'frontend')));
 
-// Serve your main index.html file when someone visits your website home page
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
 });
+
+// Serve your main index.html file when someone visits your website home page
 app.use(cors());
 
 // Store uploaded image in memory (RAM) instead of saving to disk
