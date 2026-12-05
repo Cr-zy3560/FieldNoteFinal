@@ -3,10 +3,21 @@ const cors = require('cors');
 const multer = require('multer');
 const { GoogleGenAI } = require('@google/genai');
 require('dotenv').config();
+const app = express();
 const cheerio = require('cheerio');
 const fs = require('fs');
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-const app = express();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Tell Express to serve your plain html, css, and js files from the frontend folder
+app.use(express.static(path.join(__dirname, 'frontend')));
+
+// Serve your main index.html file when someone visits your website home page
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'frontend', 'index.html'));
+});
 app.use(cors());
 
 // Store uploaded image in memory (RAM) instead of saving to disk
