@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusDiv = document.getElementById('status');
   const mediabox = document.getElementById('media-box')
   const result_content = document.getElementById('result-content')
-  const api = 'https://fieldnotefinal.primecloud.cloud'
+  const API = 'https://fieldnotefinal.primecloud.cloud'
   let mediaStream = null;
   let selectedImageBlob = null;
 
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     statusDiv.textContent = 'Analyzing image with ShambaAI...';
 
     try {
-      const response = await fetch(`${api}/api/analyzecrop`, {
+      const response = await fetch(`${API}/api/analyzecrop`, {
         method: 'POST',
         body: formData
       });
