@@ -5,9 +5,10 @@ const { GoogleGenAI } = require('@google/genai');
 require('dotenv').config();
 const app = express();
 const cheerio = require('cheerio');
+const path = require('path')
 const fs = require('fs');
-import path from 'path';
-import { fileURLToPath } from 'url';
+
+const { fileURLToPath } = require('url');
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
