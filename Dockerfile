@@ -1,22 +1,18 @@
-# 1. Use an official Node.js runtime as the base image
+# 1. Use the official Node.js runtime environment
 FROM node:20-alpine
 
-# 2. Set the working directory inside the container
+# 2. Set the working directory inside the cloud container
 WORKDIR /app
 
-# 3. Copy root package files and install dependencies
+# 3. Copy root package files and install backend dependencies
 COPY package*.json ./
 RUN npm install
 
-# 4. Copy the frontend folder, install its dependencies, and build it
-COPY frontend ./frontend
-RUN cd frontend && npm install && npm run build
-
-# 5. Copy the rest of your server code (including server.js and model)
+# 4. Copy the entire repository (includes frontend/, model/, and server.js)
 COPY . .
 
-# 6. Expose the dynamic port PrimeCloud expects
+# 5. Expose the dynamic port PrimeCloud expects
 EXPOSE 8080
 
-# 7. Start your backend server
-CMD ["npm", "start"]
+# 6. Start your Node.js backend server directly
+CMD ["node", "server.js"]
